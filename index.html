@@ -48,6 +48,16 @@
 .review-input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin:6px 0 11px}.review-status{font-size:13px;color:var(--green);font-weight:700;margin-top:10px;line-height:1.45}.review-list{margin-top:15px}.review-item{border-top:1px solid var(--line);padding:12px 2px}.review-item b{font-size:14px}.review-item p{margin:5px 0 0;color:#475569;font-size:13px;line-height:1.45}
 .review-setup{background:#fff8e7;border:1px solid #f0d99e;border-radius:8px;padding:10px;font-size:12px;color:#614c19;margin-top:12px}
 @media(max-width:560px){.reviews{padding:15px}.review-summary{flex-wrap:wrap;text-align:center}.review-star-picker{justify-content:center}}
+
+/* Expanded toolkit information pages */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.tool-tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 2px 8px #10233b08}
+.tool-tile .tool-icon{font-size:25px;margin-bottom:7px}.tool-tile h3{margin:0 0 7px;color:#17324d}.tool-tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.feature{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.45}
+.feature b{display:block;margin-bottom:4px;color:#17324d}.feature span{font-size:13px;color:var(--muted)}
+.soon-label{display:inline-block;background:#fff3d8;color:#805600;border:1px solid #f1d99d;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}
+.info-steps{padding-left:20px;line-height:1.7;color:#40536a}.info-steps li{margin:5px 0}
 </style>
 </head>
 <body>
@@ -61,11 +71,83 @@
 <button class="option-card three" onclick="openMode('appointment')">📄<b>Appointment Letter</b><span>Prepare appointment letters using Excel.</span></button>
 <button class="option-card four" onclick="tab('history')">🕘<b>24-hour History</b><span>Re-download recent documents saved on this device.</span></button>
 <button class="option-card five" onclick="tab('manga')">📚<b>Mahabharat Manga</b><span>Explore our manga project — coming soon!</span></button>
+<button class="option-card one" onclick="tab('workers')">👷<b>Worker Management</b><span>Explore worker profiles, UAN and employment records.</span></button>
+<button class="option-card two" onclick="tab('attendance')">📅<b>Attendance & Overtime</b><span>Learn about daily attendance and monthly work summaries.</span></button>
+<button class="option-card three" onclick="tab('payments')">💰<b>Salary & Payments</b><span>Explore salary calculations, advances and payment tracking.</span></button>
+<button class="option-card four" onclick="tab('reports')">📊<b>Reports & Backup</b><span>Explore monthly reports, exports and data protection.</span></button>
+<button class="option-card five" onclick="tab('business')">🏢<b>Business Tools</b><span>Explore company, site and document management tools.</span></button>
 </div>
+<div class="note"><b>Getting started:</b> Use the available salary slip and appointment letter tools today. The new management sections below explain planned features and are marked Coming Soon until they are built.</div>
 <div class="note"><b>Privacy:</b> Your Excel file is processed in this browser, not uploaded to a Justextra247 server. History stays on this device/browser for 24 hours only.</div>
 </section><section class="promo"><div class="promo-inner"><svg class="promo-logo" viewBox="0 0 240 150" role="img" aria-label="Extra Account Registrations logo"><path d="M45 88 C58 23 140 8 183 52 C217 88 178 120 116 117" fill="none" stroke="#1685a6" stroke-width="9" stroke-linecap="round"/><path d="M76 82 L143 8 L155 20 L89 93 Z" fill="#246b8c"/><path d="M76 82 L62 111 L89 93 Z" fill="#e3a36c"/><path d="M143 8 L155 0 L168 13 L155 20 Z" fill="#17324d"/><text x="120" y="130" text-anchor="middle" font-size="19" font-weight="800" fill="#155475">EXTRA ACCOUNT</text><text x="120" y="148" text-anchor="middle" font-size="12" letter-spacing="4" fill="#333">REGISTRATIONS</text></svg><div><h2>Need Udyam Registration?</h2><div class="request">Get your Udyam prepared here — just ₹300 per registration!</div><p class="tip">Fill in the Google Form and we’ll get your registration process started.</p><div class="price">₹300 only</div><a class="btn green" href="https://forms.gle/5vxbuN6f7T5AX9wg6" target="_blank" rel="noopener">Apply for Udyam Registration</a></div></div></section>
 
 <div class="chat-help"><div><b>Need help using Justextra247?</b><div class="tip">Ask our ChatGPT helper. You can open it with a free ChatGPT account.</div></div><button class="btn" id="chatHelp">Ask ChatGPT for help</button></div>
+
+
+<section id="workers" class="view">
+<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
+<div class="card"><span class="soon-label">COMING SOON · WORKER MANAGEMENT</span><h2 style="margin-top:10px">👷 Worker Management</h2><p class="muted">A simple place to keep worker information organised, find a worker quickly and reuse details when preparing documents.</p>
+<div class="feature-list">
+<div class="feature"><b>Worker profile</b><span>Name, worker code, mobile number, designation and joining date.</span></div>
+<div class="feature"><b>Identity & payroll details</b><span>UAN, bank details and other payroll identifiers where required. Keep sensitive details private.</span></div>
+<div class="feature"><b>Employment status</b><span>Active, inactive or left; record last working date and basic notes.</span></div>
+<div class="feature"><b>Search & filters</b><span>Find workers by name, code, designation, site or status.</span></div>
+<div class="feature"><b>Reuse worker details</b><span>Select a saved worker to fill salary slip and appointment letter fields faster.</span></div>
+<div class="feature"><b>Excel import & export</b><span>Bring existing worker lists and export a backup copy.</span></div>
+</div><h3 style="margin-top:18px">How it will work</h3><ol class="info-steps"><li>Add a worker and enter basic details.</li><li>Save the profile and update it whenever details change.</li><li>Search and select the worker when preparing payroll documents.</li><li>Export a backup regularly and restrict access to authorised people.</li></ol>
+<p class="note">This page describes planned functionality. Worker profiles are not being saved by this page yet.</p></div></section>
+
+<section id="attendance" class="view">
+<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
+<div class="card"><span class="soon-label">COMING SOON · ATTENDANCE</span><h2 style="margin-top:10px">📅 Attendance & Overtime</h2><p class="muted">Record daily attendance and prepare a clear monthly work summary for each worker and work site.</p>
+<div class="feature-list">
+<div class="feature"><b>Daily attendance</b><span>Mark Present, Absent, Weekly Off, Holiday or Leave.</span></div>
+<div class="feature"><b>Half-day attendance</b><span>Record half-day work using a consistent rule.</span></div>
+<div class="feature"><b>Overtime</b><span>Enter overtime hours and the approved overtime rate.</span></div>
+<div class="feature"><b>Site-wise attendance</b><span>Separate records by project, plant or work location.</span></div>
+<div class="feature"><b>Monthly summary</b><span>Calculate present days, absent days, leave and overtime totals.</span></div>
+<div class="feature"><b>Attendance register</b><span>Print or export a monthly attendance sheet for checking.</span></div>
+</div><h3 style="margin-top:18px">Suggested monthly process</h3><ol class="info-steps"><li>Select the month and work site.</li><li>Choose each worker and mark attendance day by day.</li><li>Enter overtime only after it is checked and approved.</li><li>Review the monthly summary before calculating salary.</li></ol>
+<p class="note">Attendance and overtime calculations are not active yet. Confirm your company's rules before using any future automatic salary calculation.</p></div></section>
+
+<section id="payments" class="view">
+<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
+<div class="card"><span class="soon-label">COMING SOON · PAYROLL MANAGEMENT</span><h2 style="margin-top:10px">💰 Salary & Payments</h2><p class="muted">Plan monthly wages, track advances and understand which payments are pending or completed.</p>
+<div class="feature-list">
+<div class="feature"><b>Salary calculation</b><span>Use approved attendance, wage rate, earnings and deductions to prepare a salary summary.</span></div>
+<div class="feature"><b>Advance register</b><span>Record advances paid to workers and track the balance to be adjusted.</span></div>
+<div class="feature"><b>Earnings & deductions</b><span>Keep basic wages, allowances, overtime and authorised deductions separate.</span></div>
+<div class="feature"><b>Payment status</b><span>Mark salary as Pending, Part-paid or Paid with payment date and reference.</span></div>
+<div class="feature"><b>Salary slip</b><span>Generate a salary slip after checking the worker and monthly figures.</span></div>
+<div class="feature"><b>Payment summary</b><span>See monthly payable, paid and outstanding totals.</span></div>
+</div><h3 style="margin-top:18px">Important checks</h3><ul class="info-steps"><li>Check attendance and overtime before finalising wages.</li><li>Verify advances and deductions with supporting records.</li><li>Review statutory deductions and applicable rules before payment.</li><li>Keep payment proof and share slips only with the concerned worker.</li></ul>
+<p class="note">This is an information page only. It does not currently calculate wages, make bank transfers or maintain a permanent payroll register.</p></div></section>
+
+<section id="reports" class="view">
+<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
+<div class="card"><span class="soon-label">COMING SOON · REPORTS & BACKUP</span><h2 style="margin-top:10px">📊 Reports & Backup</h2><p class="muted">Understand workforce and payroll activity with simple reports, and keep a safe copy of important records.</p>
+<div class="feature-list">
+<div class="feature"><b>Worker report</b><span>Worker list by active status, designation and site.</span></div>
+<div class="feature"><b>Attendance report</b><span>Monthly attendance, leave, absence and overtime totals.</span></div>
+<div class="feature"><b>Salary report</b><span>Monthly wages, deductions, advances and net payable.</span></div>
+<div class="feature"><b>Payment report</b><span>Paid, part-paid and pending salary with payment dates.</span></div>
+<div class="feature"><b>Excel export</b><span>Download reports for checking and your own records.</span></div>
+<div class="feature"><b>Backup & restore</b><span>Export a backup and restore it when moving to another device.</span></div>
+</div><h3 style="margin-top:18px">Data safety tips</h3><ul class="info-steps"><li>Keep at least two backup copies in separate safe locations.</li><li>Protect USB drives and files with appropriate access controls.</li><li>Do not share UAN, bank details or personal records publicly.</li><li>Check a backup file before relying on it for restoration.</li></ul>
+<p class="note">The current 24-hour history is stored in this browser only. It is not a permanent cloud backup and may be lost if browser data is cleared or the device changes.</p></div></section>
+
+<section id="business" class="view">
+<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
+<div class="card"><span class="soon-label">FEATURE GUIDE · BUSINESS TOOLS</span><h2 style="margin-top:10px">🏢 Business & Site Management</h2><p class="muted">A future workspace for businesses managing multiple projects, plants, teams and documents.</p>
+<div class="feature-list">
+<div class="feature"><b>Multiple company profiles</b><span>Keep company name, address, logo and contact details separate.</span></div>
+<div class="feature"><b>Project and site list</b><span>Organise workers by project, plant, location or contractor.</span></div>
+<div class="feature"><b>Site supervisor details</b><span>Maintain supervisor contact and site responsibility information.</span></div>
+<div class="feature"><b>Document centre</b><span>Keep generated appointment letters, salary slips and certificates organised.</span></div>
+<div class="feature"><b>Reusable templates</b><span>Use consistent company details and document formats.</span></div>
+<div class="feature"><b>Quick help</b><span>Simple instructions for Excel upload, PDF downloads and common issues.</span></div>
+</div><h3 style="margin-top:18px">Available today</h3><ul class="info-steps"><li>Individual salary slip generation with preview.</li><li>Bulk salary slip generation using Excel.</li><li>Appointment letter generation.</li><li>Company details and salary slip appearance settings.</li><li>24-hour document history on the same browser and device.</li></ul>
+<p class="note">Some items above are future ideas, not active services. Existing tools remain available from the homepage.</p></div></section>
 
 <section id="individual" class="view"><div class="actions" style="margin:0 0 12px"><button class="btn light" onclick="tab('menu')">← Back to menu</button><button class="btn light" onclick="tab('company')">Company details</button></div>
 <div class="card"><h2>Individual salary slip</h2><p class="tip">Enter details on the left. Your salary slip preview updates on the right as you type.</p>
