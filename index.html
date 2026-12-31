@@ -38,6 +38,16 @@
 .promo .request{font-weight:900;color:#17324d;font-size:15px}
 .promo .btn{display:inline-block;text-decoration:none;margin-top:8px}
 @media(max-width:560px){.promo-inner{grid-template-columns:1fr;text-align:center}.promo-logo{margin:auto}.brandname{font-size:21px}}
+
+/* Customer reviews */
+.reviews{max-width:760px;margin:0 auto 22px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:15px;color:var(--ink);text-align:left;box-shadow:0 3px 12px #10233b0b}
+.reviews h2{margin:0 0 7px;text-align:center;font-size:21px}.reviews-intro{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+.review-summary{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px;background:#f7f9fc;border-radius:11px;margin-bottom:17px}
+.review-average{font-size:30px;font-weight:800;color:#b77908}.review-stars{color:#d69b19;letter-spacing:2px;font-size:20px}.review-form-title{font-weight:700;margin:0 0 8px}
+.review-star-picker{display:flex;gap:7px;margin:8px 0 14px}.review-star-picker button{border:0;background:#f2f5f9;border-radius:9px;color:#b8c0cc;font-size:27px;line-height:1;padding:7px 10px;cursor:pointer}.review-star-picker button.selected{color:#d69b19;background:#fff5d9}
+.review-input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin:6px 0 11px}.review-status{font-size:13px;color:var(--green);font-weight:700;margin-top:10px;line-height:1.45}.review-list{margin-top:15px}.review-item{border-top:1px solid var(--line);padding:12px 2px}.review-item b{font-size:14px}.review-item p{margin:5px 0 0;color:#475569;font-size:13px;line-height:1.45}
+.review-setup{background:#fff8e7;border:1px solid #f0d99e;border-radius:8px;padding:10px;font-size:12px;color:#614c19;margin-top:12px}
+@media(max-width:560px){.reviews{padding:15px}.review-summary{flex-wrap:wrap;text-align:center}.review-star-picker{justify-content:center}}
 </style>
 </head>
 <body>
@@ -86,7 +96,26 @@
 </div></section>
 <section id="help" class="view"><div class="card"><h2>Editable Excel template</h2><p>The template contains two worksheets:</p><ol><li><b>Worker Details:</b> Add worker information such as name, UAN, mobile, designation, joining date and work location. You can add or remove columns as required. Keep the Name column.</li><li><b>Salary Components:</b> Add or remove income and deduction columns as required. Use headings starting with <b>Income -</b> for earnings (for example, Income - Basic, Income - HRA) and <b>Deduction -</b> for deductions (for example, Deduction - PF, Deduction - Advance). Add your own component columns using the same prefixes. The app totals these columns automatically.</li></ol><p class="tip">You can change the component names, add new columns or delete unwanted columns directly in Excel. Do not remove the Worker Code column if you want the two worksheets matched by code; otherwise the app will match by employee name. If you do not use a Salary Components sheet, Monthly Salary in Worker Details will be treated as income.</p><p class="tip">Appointment letters use the standard worker details. Salary slips show the income and deduction components found in your workbook. Only the supported standard worker fields and the Income - / Deduction - component columns are used for document calculations.</p><button class="btn" id="getTemplate2">Download Excel template</button></div></section>
 </main>
-<footer class="footer">Thanks for visiting Justextra247!<br><span style="display:inline-block;margin-top:8px"><strong>Follow me on Instagram — it's free, just a request!</strong><br><a href="https://www.instagram.com/songpur.official/" target="_blank" rel="noopener">Instagram: @songpur.official</a> · <a href="https://www.instagram.com/dailytoons247/" target="_blank" rel="noopener">Instagram: @dailytoons247</a><br><a href="https://www.youtube.com/@songpur.official" target="_blank" rel="noopener">Subscribe on YouTube: @songpur.official</a></span></footer>
+<footer class="footer">
+<section class="reviews" id="customerReviews">
+<h2>⭐ Customer Reviews</h2>
+<p class="reviews-intro"><b>Your reviews are important to us!</b><br>Take 2 minutes to share your experience. Your feedback helps us improve Justextra247.</p>
+<div class="review-summary"><div><div class="review-average" id="reviewAverage">— / 5</div><div class="review-stars" id="reviewAverageStars">☆☆☆☆☆</div></div><div><b id="reviewCount">No approved reviews yet</b><div class="tip">Average rating from genuine customer reviews</div></div></div>
+<div class="review-form-title">How was your experience?</div>
+<div class="review-star-picker" id="reviewStarPicker" role="group" aria-label="Choose a rating">
+<button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button>
+</div>
+<label for="reviewName" class="review-form-title">Your name (optional)</label>
+<input class="review-input" id="reviewName" maxlength="60" placeholder="Enter your name">
+<label for="reviewText" class="review-form-title">Your review</label>
+<textarea class="review-input" id="reviewText" rows="3" maxlength="500" placeholder="Tell us what you liked or what we can improve..." style="resize:vertical"></textarea>
+<input id="reviewWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn green" type="button" id="submitReview">Submit your review</button>
+<div class="review-status" id="reviewStatus" aria-live="polite"></div>
+<div class="review-setup" id="reviewSetup">The review form is being connected to our secure Google Sheets review register. Ratings will appear in the average after they are approved.</div>
+<div class="review-list" id="reviewList"></div>
+</section>
+Thanks for visiting Justextra247!<br><span style="display:inline-block;margin-top:8px"><strong>Follow me on Instagram — it's free, just a request!</strong><br><a href="https://www.instagram.com/songpur.official/" target="_blank" rel="noopener">Instagram: @songpur.official</a> · <a href="https://www.instagram.com/dailytoons247/" target="_blank" rel="noopener">Instagram: @dailytoons247</a><br><a href="https://www.youtube.com/@songpur.official" target="_blank" rel="noopener">Subscribe on YouTube: @songpur.official</a></span></footer>
 <script>
 const HISTORY_KEY='labourdesk_history_24h_v1',HOURS=24;
 let workers=[],components=[],uploadedName='',companyLogoData='';
@@ -176,6 +205,46 @@ renderManualRows();
 $('companyLogo').onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>2*1024*1024){alert('Please choose a logo under 2 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{companyLogoData=reader.result;$('companyLogoPreview').src=companyLogoData;$('companyLogoPreview').classList.remove('hidden');updateManualPreview()};reader.readAsDataURL(file)};
 $('slipTheme').onchange=updateManualPreview;
 $('slipColor').onchange=updateManualPreview;
+
+
+/* Google Sheets-backed customer reviews.
+   After deploying ReviewBackend.gs as a Google Apps Script web app,
+   paste its /exec URL below. */
+const REVIEW_API_URL='';
+let selectedReviewRating=0;
+const reviewStars=[...document.querySelectorAll('#reviewStarPicker button')];
+function paintReviewStars(){reviewStars.forEach(b=>{const on=Number(b.dataset.rating)<=selectedReviewRating;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(Number(b.dataset.rating)===selectedReviewRating))})}
+reviewStars.forEach(b=>b.addEventListener('click',()=>{selectedReviewRating=Number(b.dataset.rating);paintReviewStars()}));
+function loadCustomerReviews(){
+ const setup=$('reviewSetup');
+ if(!REVIEW_API_URL){setup.textContent='One-time setup needed: connect the free Google Sheets review register to display live ratings and accept reviews.';return}
+ const callback='justextra247ReviewCallback';
+ window[callback]=data=>{
+  if(!data||!data.ok){setup.textContent='Reviews are temporarily unavailable. Please try again later.';return}
+  $('reviewAverage').textContent=data.count?Number(data.average).toFixed(1)+' / 5':'— / 5';
+  $('reviewAverageStars').textContent=data.count?'★'.repeat(Math.round(Number(data.average)))+'☆'.repeat(5-Math.round(Number(data.average))):'☆☆☆☆☆';
+  $('reviewCount').textContent=data.count+' approved review'+(data.count===1?'':'s');
+  $('reviewList').innerHTML=(data.reviews||[]).map(x=>'<div class="review-item"><b>'+esc(x.name||'Customer')+'</b> <span class="review-stars">'+('★'.repeat(Number(x.rating))+'☆'.repeat(5-Number(x.rating)))+'</span><p>'+esc(x.review)+'</p></div>').join('');
+  setup.textContent='Only genuine reviews approved for publication are included in the average.';
+  delete window[callback];script.remove();
+ };
+ const script=document.createElement('script');script.src=REVIEW_API_URL+'?callback='+callback+'&t='+Date.now();script.onerror=()=>{setup.textContent='Could not load reviews. Please check the Google Sheets connection.'};document.body.appendChild(script);
+}
+$('submitReview').onclick=async()=>{
+ if(!REVIEW_API_URL){$('reviewStatus').textContent='The review register is not connected yet. We are completing the one-time setup.';return}
+ const review=$('reviewText').value.trim(),name=$('reviewName').value.trim();
+ if(!selectedReviewRating){$('reviewStatus').textContent='Please select a star rating.';return}
+ if(!review){$('reviewStatus').textContent='Please write a short review before submitting.';return}
+ if(review.length<5){$('reviewStatus').textContent='Please write at least 5 characters.';return}
+ const button=$('submitReview');button.disabled=true;$('reviewStatus').textContent='Submitting your review…';
+ try{
+  await fetch(REVIEW_API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({rating:String(selectedReviewRating),name,review,website:$('reviewWebsite').value})});
+  $('reviewStatus').textContent='Thank you! Your review has been submitted and will appear after approval.';
+  $('reviewText').value='';$('reviewName').value='';selectedReviewRating=0;paintReviewStars();
+ }catch(err){$('reviewStatus').textContent='Submission failed. Please try again in a moment.'}
+ finally{button.disabled=false}
+};
+loadCustomerReviews();
 
 </script>
 </body></html>
