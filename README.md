@@ -1,28 +1,29 @@
 # LabourDesk
 
-A lightweight browser-based starter app for labour/employee records, salary slips and appointment letters.
+A simple browser-based tool for maintaining labour/worker records and generating salary slips and appointment letters.
 
 ## Run locally
 Open `index.html` in a modern browser.
 
 ## Publish with GitHub Pages
-1. Open the repository's **Settings**.
-2. Open **Pages** in the left menu.
+1. Open the repository **Settings**.
+2. Select **Pages** in the left menu.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/ (root)**, then Save.
-5. Wait for GitHub Pages to publish the site. The URL will appear on the Pages screen.
+5. Wait for GitHub Pages to publish the site. The exact URL appears on the Pages screen.
 
-## Included
-- Employee records: employee code, name, UAN, mobile, designation, joining date, monthly salary and active/inactive status.
-- Search, edit and delete.
-- Individual salary slip preview and bulk active-employee slip sheets.
-- Appointment letter preview.
-- JSON backup/restore and CSV import/export/template.
-- UAN is displayed on generated slips and letters when provided.
+## Features
+- Worker records: code, name, 12-digit UAN, mobile, work/designation, joining date, monthly salary and active/inactive status.
+- Search and filter workers; edit and delete records.
+- Company / contractor details saved once and used on generated documents.
+- Individual salary slip preview and bulk slips for all active workers.
+- Individual appointment letter preview and bulk appointment letters for all active workers.
+- Print documents or use the browser print dialog's **Save as PDF** option.
+- Full JSON backup/restore and CSV import/export/template.
 
-## Important limitations
-- Data is stored only in the current browser's localStorage. It is not a cloud database and does not sync across devices or browsers.
-- Export backups regularly. Clearing browser data can erase records.
-- Bulk slips are presented as a print-ready page; use the browser print dialog to print or save as PDF.
-- This is an early starter, not a statutory payroll, PF/ESI filing or compliance system. Check all generated documents before issuing them.
-- Do not store Aadhaar, bank account details or other highly sensitive information in this version.
+## Storage and safety limitations
+- Records are stored in the current browser's localStorage only. There is no cloud database, login, or automatic sync between devices or browsers.
+- Export backups regularly and keep copies in separate safe locations. Clearing browser data can erase records.
+- Cloud storage is not enabled. It requires a separate database project, authentication and access rules to be configured before real records are stored online.
+- This is not statutory payroll software and does not file PF/ESI returns or calculate statutory compliance. Check documents before issuing them.
+- Avoid storing Aadhaar, bank account details or other highly sensitive information in this version.
