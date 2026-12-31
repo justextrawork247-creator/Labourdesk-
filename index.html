@@ -58,6 +58,16 @@
 .feature b{display:block;margin-bottom:4px;color:#17324d}.feature span{font-size:13px;color:var(--muted)}
 .soon-label{display:inline-block;background:#fff3d8;color:#805600;border:1px solid #f1d99d;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}
 .info-steps{padding-left:20px;line-height:1.7;color:#40536a}.info-steps li{margin:5px 0}
+
+/* Active workforce tools */
+.module-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}
+.module-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#40536a}
+.module-form input,.module-form select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172b45;font:inherit}
+.module-table-wrap{overflow:auto;margin-top:14px}.module-table{width:100%;border-collapse:collapse;font-size:13px;min-width:540px}
+.module-table th,.module-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left}.module-table th{background:#f2f6fb}
+.module-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:12px 0}
+.module-stat{background:#f2f6fb;border:1px solid var(--line);border-radius:10px;padding:11px}.module-stat strong{display:block;font-size:20px;color:#17324d}.module-stat span{font-size:12px;color:var(--muted)}
+.module-hint{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0}.module-empty{padding:15px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:9px}
 </style>
 </head>
 <body>
@@ -84,70 +94,16 @@
 <div class="chat-help"><div><b>Need help using Justextra247?</b><div class="tip">Ask our ChatGPT helper. You can open it with a free ChatGPT account.</div></div><button class="btn" id="chatHelp">Ask ChatGPT for help</button></div>
 
 
-<section id="workers" class="view">
-<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
-<div class="card"><span class="soon-label">COMING SOON · WORKER MANAGEMENT</span><h2 style="margin-top:10px">👷 Worker Management</h2><p class="muted">A simple place to keep worker information organised, find a worker quickly and reuse details when preparing documents.</p>
-<div class="feature-list">
-<div class="feature"><b>Worker profile</b><span>Name, worker code, mobile number, designation and joining date.</span></div>
-<div class="feature"><b>Identity & payroll details</b><span>UAN, bank details and other payroll identifiers where required. Keep sensitive details private.</span></div>
-<div class="feature"><b>Employment status</b><span>Active, inactive or left; record last working date and basic notes.</span></div>
-<div class="feature"><b>Search & filters</b><span>Find workers by name, code, designation, site or status.</span></div>
-<div class="feature"><b>Reuse worker details</b><span>Select a saved worker to fill salary slip and appointment letter fields faster.</span></div>
-<div class="feature"><b>Excel import & export</b><span>Bring existing worker lists and export a backup copy.</span></div>
-</div><h3 style="margin-top:18px">How it will work</h3><ol class="info-steps"><li>Add a worker and enter basic details.</li><li>Save the profile and update it whenever details change.</li><li>Search and select the worker when preparing payroll documents.</li><li>Export a backup regularly and restrict access to authorised people.</li></ol>
-<p class="note">This page describes planned functionality. Worker profiles are not being saved by this page yet.</p></div></section>
+<section id="workers" class="view"><div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div><div class="card"><h2>👷 Worker Management</h2><p class="muted">Save worker profiles and reuse them for attendance and salary records.</p><form id="workerForm" class="module-form">
+<label>Worker name *<input name="name" required maxlength="80"></label><label>Worker ID<input name="code" maxlength="30"></label><label>Mobile<input name="mobile" maxlength="15"></label><label>Designation<input name="designation" maxlength="60"></label><label>Joining date<input name="joining" type="date"></label><label>UAN (optional)<input name="uan" maxlength="20"></label><label>Work site<input name="site" maxlength="80"></label><label>Status<select name="status"><option>Active</option><option>Inactive</option><option>Left</option></select></label><button class="btn green" type="submit">＋ Save worker</button></form><label>Search workers <input id="workerSearch" placeholder="Search name, ID, mobile or site"></label><div id="workerTable" class="module-table-wrap"></div><p class="module-hint">Records are stored in this browser on this device. Avoid entering bank passwords or unnecessary sensitive information.</p></div></section>
 
-<section id="attendance" class="view">
-<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
-<div class="card"><span class="soon-label">COMING SOON · ATTENDANCE</span><h2 style="margin-top:10px">📅 Attendance & Overtime</h2><p class="muted">Record daily attendance and prepare a clear monthly work summary for each worker and work site.</p>
-<div class="feature-list">
-<div class="feature"><b>Daily attendance</b><span>Mark Present, Absent, Weekly Off, Holiday or Leave.</span></div>
-<div class="feature"><b>Half-day attendance</b><span>Record half-day work using a consistent rule.</span></div>
-<div class="feature"><b>Overtime</b><span>Enter overtime hours and the approved overtime rate.</span></div>
-<div class="feature"><b>Site-wise attendance</b><span>Separate records by project, plant or work location.</span></div>
-<div class="feature"><b>Monthly summary</b><span>Calculate present days, absent days, leave and overtime totals.</span></div>
-<div class="feature"><b>Attendance register</b><span>Print or export a monthly attendance sheet for checking.</span></div>
-</div><h3 style="margin-top:18px">Suggested monthly process</h3><ol class="info-steps"><li>Select the month and work site.</li><li>Choose each worker and mark attendance day by day.</li><li>Enter overtime only after it is checked and approved.</li><li>Review the monthly summary before calculating salary.</li></ol>
-<p class="note">Attendance and overtime calculations are not active yet. Confirm your company's rules before using any future automatic salary calculation.</p></div></section>
+<section id="attendance" class="view"><div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div><div class="card"><h2>📅 Attendance & Overtime</h2><p class="muted">Record daily attendance and overtime, then review monthly totals.</p><form id="attendanceForm" class="module-form"><label>Worker *<select name="worker" id="attendanceWorker" required></select></label><label>Date *<input name="date" type="date" required></label><label>Attendance<select name="status"><option>Present</option><option>Absent</option><option>Half Day</option><option>Leave</option><option>Weekly Off</option><option>Holiday</option></select></label><label>Overtime hours<input name="ot" type="number" min="0" max="24" step=".25" value="0"></label><label>Note<input name="note" maxlength="120"></label><button class="btn green" type="submit">＋ Save attendance</button></form><label>Month <input id="attendanceMonth" type="month"></label><button class="btn light" type="button" onclick="exportModuleCSV('attendance')">Export CSV</button><div id="attendanceSummary" class="module-stat-row"></div><div id="attendanceTable" class="module-table-wrap"></div><p class="module-hint">One entry per worker per date. Check your organisation's attendance, leave and overtime rules before payroll.</p></div></section>
 
-<section id="payments" class="view">
-<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
-<div class="card"><span class="soon-label">COMING SOON · PAYROLL MANAGEMENT</span><h2 style="margin-top:10px">💰 Salary & Payments</h2><p class="muted">Plan monthly wages, track advances and understand which payments are pending or completed.</p>
-<div class="feature-list">
-<div class="feature"><b>Salary calculation</b><span>Use approved attendance, wage rate, earnings and deductions to prepare a salary summary.</span></div>
-<div class="feature"><b>Advance register</b><span>Record advances paid to workers and track the balance to be adjusted.</span></div>
-<div class="feature"><b>Earnings & deductions</b><span>Keep basic wages, allowances, overtime and authorised deductions separate.</span></div>
-<div class="feature"><b>Payment status</b><span>Mark salary as Pending, Part-paid or Paid with payment date and reference.</span></div>
-<div class="feature"><b>Salary slip</b><span>Generate a salary slip after checking the worker and monthly figures.</span></div>
-<div class="feature"><b>Payment summary</b><span>See monthly payable, paid and outstanding totals.</span></div>
-</div><h3 style="margin-top:18px">Important checks</h3><ul class="info-steps"><li>Check attendance and overtime before finalising wages.</li><li>Verify advances and deductions with supporting records.</li><li>Review statutory deductions and applicable rules before payment.</li><li>Keep payment proof and share slips only with the concerned worker.</li></ul>
-<p class="note">This is an information page only. It does not currently calculate wages, make bank transfers or maintain a permanent payroll register.</p></div></section>
+<section id="payments" class="view"><div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div><div class="card"><h2>💰 Salary & Payments</h2><p class="muted">Create a monthly salary record and track paid or outstanding amounts.</p><form id="paymentForm" class="module-form"><label>Worker *<select name="worker" id="paymentWorker" required></select></label><label>Salary month *<input name="month" type="month" required></label><label>Basic wages ₹<input name="basic" type="number" min="0" step=".01" required></label><label>Other earnings ₹<input name="earnings" type="number" min="0" step=".01" value="0"></label><label>Overtime amount ₹<input name="overtime" type="number" min="0" step=".01" value="0"></label><label>Deductions ₹<input name="deductions" type="number" min="0" step=".01" value="0"></label><label>Advance adjusted ₹<input name="advance" type="number" min="0" step=".01" value="0"></label><label>Status<select name="status"><option>Pending</option><option>Part-paid</option><option>Paid</option></select></label><label>Payment date<input name="paidDate" type="date"></label><label>Payment reference<input name="reference" maxlength="80"></label><button class="btn green" type="submit">＋ Save salary record</button></form><div id="paymentSummary" class="module-stat-row"></div><div id="paymentTable" class="module-table-wrap"></div><p class="module-hint">Net = basic + other earnings + overtime − deductions − advance adjusted. This is a record-keeping tool, not statutory compliance advice or a bank payment service.</p></div></section>
 
-<section id="reports" class="view">
-<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
-<div class="card"><span class="soon-label">COMING SOON · REPORTS & BACKUP</span><h2 style="margin-top:10px">📊 Reports & Backup</h2><p class="muted">Understand workforce and payroll activity with simple reports, and keep a safe copy of important records.</p>
-<div class="feature-list">
-<div class="feature"><b>Worker report</b><span>Worker list by active status, designation and site.</span></div>
-<div class="feature"><b>Attendance report</b><span>Monthly attendance, leave, absence and overtime totals.</span></div>
-<div class="feature"><b>Salary report</b><span>Monthly wages, deductions, advances and net payable.</span></div>
-<div class="feature"><b>Payment report</b><span>Paid, part-paid and pending salary with payment dates.</span></div>
-<div class="feature"><b>Excel export</b><span>Download reports for checking and your own records.</span></div>
-<div class="feature"><b>Backup & restore</b><span>Export a backup and restore it when moving to another device.</span></div>
-</div><h3 style="margin-top:18px">Data safety tips</h3><ul class="info-steps"><li>Keep at least two backup copies in separate safe locations.</li><li>Protect USB drives and files with appropriate access controls.</li><li>Do not share UAN, bank details or personal records publicly.</li><li>Check a backup file before relying on it for restoration.</li></ul>
-<p class="note">The current 24-hour history is stored in this browser only. It is not a permanent cloud backup and may be lost if browser data is cleared or the device changes.</p></div></section>
+<section id="reports" class="view"><div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div><div class="card"><h2>📊 Reports & Backup</h2><p class="muted">Review totals and download or restore your records.</p><div id="reportStats" class="module-stat-row"></div><div class="module-actions"><button class="btn green" onclick="exportModuleCSV('workers')">Worker CSV</button><button class="btn green" onclick="exportModuleCSV('attendance')">Attendance CSV</button><button class="btn green" onclick="exportModuleCSV('payments')">Salary CSV</button><button class="btn light" onclick="exportModuleBackup()">Download full backup</button><label class="btn light">Restore backup<input id="restoreBackup" type="file" accept=".json" hidden></label></div><div class="note"><b>Data safety:</b> Data is stored in this browser only. Download backups regularly and keep them safe. No cloud sync is active.</div><h3>Recent salary records</h3><div id="reportPayments" class="module-table-wrap"></div></div></section>
 
-<section id="business" class="view">
-<div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div>
-<div class="card"><span class="soon-label">FEATURE GUIDE · BUSINESS TOOLS</span><h2 style="margin-top:10px">🏢 Business & Site Management</h2><p class="muted">A future workspace for businesses managing multiple projects, plants, teams and documents.</p>
-<div class="feature-list">
-<div class="feature"><b>Multiple company profiles</b><span>Keep company name, address, logo and contact details separate.</span></div>
-<div class="feature"><b>Project and site list</b><span>Organise workers by project, plant, location or contractor.</span></div>
-<div class="feature"><b>Site supervisor details</b><span>Maintain supervisor contact and site responsibility information.</span></div>
-<div class="feature"><b>Document centre</b><span>Keep generated appointment letters, salary slips and certificates organised.</span></div>
-<div class="feature"><b>Reusable templates</b><span>Use consistent company details and document formats.</span></div>
-<div class="feature"><b>Quick help</b><span>Simple instructions for Excel upload, PDF downloads and common issues.</span></div>
-</div><h3 style="margin-top:18px">Available today</h3><ul class="info-steps"><li>Individual salary slip generation with preview.</li><li>Bulk salary slip generation using Excel.</li><li>Appointment letter generation.</li><li>Company details and salary slip appearance settings.</li><li>24-hour document history on the same browser and device.</li></ul>
-<p class="note">Some items above are future ideas, not active services. Existing tools remain available from the homepage.</p></div></section>
+<section id="business" class="view"><div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div><div class="card"><h2>🏢 Company & Site Management</h2><p class="muted">Keep a simple list of companies, projects and site supervisors.</p><form id="siteForm" class="module-form"><label>Company / contractor *<input name="company" required maxlength="100"></label><label>Project / site *<input name="site" required maxlength="100"></label><label>Location<input name="location" maxlength="120"></label><label>Supervisor<input name="supervisor" maxlength="80"></label><label>Contact<input name="contact" maxlength="20"></label><label>Notes<input name="notes" maxlength="160"></label><button class="btn green" type="submit">＋ Save company / site</button></form><div id="siteTable" class="module-table-wrap"></div><p class="module-hint">Company/site records are stored locally. They do not yet automatically populate the existing salary slip company settings.</p></div></section>
 
 <section id="individual" class="view"><div class="actions" style="margin:0 0 12px"><button class="btn light" onclick="tab('menu')">← Back to menu</button><button class="btn light" onclick="tab('company')">Company details</button></div>
 <div class="card"><h2>Individual salary slip</h2><p class="tip">Enter details on the left. Your salary slip preview updates on the right as you type.</p>
@@ -327,6 +283,45 @@ $('submitReview').onclick=async()=>{
  finally{button.disabled=false}
 };
 loadCustomerReviews();
+
+
+/* Local workforce modules: records remain in this browser/device. */
+const JDKEY='justextra247_workforce_v1';
+let jd=(()=>{try{return Object.assign({workers:[],attendance:[],payments:[],sites:[]},JSON.parse(localStorage.getItem(JDKEY)||'{}'))}catch(e){return {workers:[],attendance:[],payments:[],sites:[]}}})();
+function jdSave(){localStorage.setItem(JDKEY,JSON.stringify(jd));jdRender()}
+function jdEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function jdId(){return 'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function jdMoney(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function jdTable(head,rows){return rows.length?'<table class="module-table"><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<div class="module-empty">No records yet. Add your first entry above.</div>'}
+function jdOpts(id){const e=$(id);if(e)e.innerHTML='<option value="">Select worker</option>'+jd.workers.filter(w=>w.status==='Active').map(w=>'<option value="'+jdEsc(w.id)+'">'+jdEsc(w.name)+'</option>').join('')}
+function jdDel(k,id){if(!confirm('Delete this record?'))return;jd[k]=jd[k].filter(x=>x.id!==id);jdSave()}
+function jdRender(){
+ const q=normalize($('workerSearch')?.value||'');
+ $('workerTable').innerHTML=jdTable(['Worker','ID / Mobile','Designation','Site','UAN','Status',''],jd.workers.filter(w=>Object.values(w).some(v=>normalize(v).includes(q))).map(w=>'<tr><td>'+jdEsc(w.name)+'</td><td>'+jdEsc(w.code)+'<br>'+jdEsc(w.mobile)+'</td><td>'+jdEsc(w.designation)+'</td><td>'+jdEsc(w.site)+'</td><td>'+jdEsc(w.uan)+'</td><td>'+jdEsc(w.status)+'</td><td><button class="btn light" onclick="jdDel(\'workers\',\''+w.id+'\')">Delete</button></td></tr>'));
+ jdOpts('attendanceWorker');jdOpts('paymentWorker');
+ const month=$('attendanceMonth')?.value||new Date().toISOString().slice(0,7),ar=jd.attendance.filter(a=>a.date.startsWith(month));
+ const cs={Present:0,Absent:0,'Half Day':0,Leave:0,'Weekly Off':0,Holiday:0};ar.forEach(a=>cs[a.status]=(cs[a.status]||0)+1);
+ $('attendanceSummary').innerHTML=Object.entries(cs).map(x=>'<div class="module-stat"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('')+'<div class="module-stat"><strong>'+ar.reduce((s,a)=>s+Number(a.ot),0)+'</strong><span>OT hours</span></div>';
+ $('attendanceTable').innerHTML=jdTable(['Date','Worker','Status','OT','Note',''],ar.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(a=>'<tr><td>'+jdEsc(a.date)+'</td><td>'+jdEsc(jd.workers.find(w=>w.id===a.worker)?.name||'Unknown')+'</td><td>'+jdEsc(a.status)+'</td><td>'+a.ot+'</td><td>'+jdEsc(a.note)+'</td><td><button class="btn light" onclick="jdDel(\'attendance\',\''+a.id+'\')">Delete</button></td></tr>'));
+ const net=p=>Number(p.basic)+Number(p.earnings)+Number(p.overtime)-Number(p.deductions)-Number(p.advance);
+ const paid=jd.payments.filter(p=>p.status==='Paid').reduce((s,p)=>s+net(p),0),total=jd.payments.reduce((s,p)=>s+net(p),0);
+ $('paymentSummary').innerHTML=[['Total net',total],['Marked paid',paid],['Outstanding',total-paid]].map(x=>'<div class="module-stat"><strong>'+jdMoney(x[1])+'</strong><span>'+x[0]+'</span></div>').join('');
+ $('paymentTable').innerHTML=jdTable(['Month','Worker','Net payable','Status',''],jd.payments.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(p=>'<tr><td>'+jdEsc(p.month)+'</td><td>'+jdEsc(jd.workers.find(w=>w.id===p.worker)?.name||'Unknown')+'</td><td>'+jdMoney(net(p))+'</td><td>'+jdEsc(p.status)+'</td><td><button class="btn light" onclick="jdDel(\'payments\',\''+p.id+'\')">Delete</button></td></tr>'));
+ $('siteTable').innerHTML=jdTable(['Company','Site','Location','Supervisor','Contact','Notes',''],jd.sites.map(s=>'<tr><td>'+jdEsc(s.company)+'</td><td>'+jdEsc(s.site)+'</td><td>'+jdEsc(s.location)+'</td><td>'+jdEsc(s.supervisor)+'</td><td>'+jdEsc(s.contact)+'</td><td>'+jdEsc(s.notes)+'</td><td><button class="btn light" onclick="jdDel(\'sites\',\''+s.id+'\')">Delete</button></td></tr>'));
+ $('reportStats').innerHTML=[['Workers',jd.workers.length],['Active workers',jd.workers.filter(w=>w.status==='Active').length],['Attendance entries',jd.attendance.length],['Salary records',jd.payments.length],['Sites',jd.sites.length],['Net recorded',jdMoney(total)]].map(x=>'<div class="module-stat"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
+ $('reportPayments').innerHTML=jdTable(['Month','Worker','Net','Status'],jd.payments.slice(-8).reverse().map(p=>'<tr><td>'+jdEsc(p.month)+'</td><td>'+jdEsc(jd.workers.find(w=>w.id===p.worker)?.name||'Unknown')+'</td><td>'+jdMoney(net(p))+'</td><td>'+jdEsc(p.status)+'</td></tr>'));
+}
+function jdForm(f){return Object.fromEntries(new FormData(f).entries())}
+$('workerForm').onsubmit=e=>{e.preventDefault();jd.workers.push({...jdForm(e.target),id:jdId()});e.target.reset();jdSave();alert('Worker saved on this device.')};
+$('workerSearch').oninput=jdRender;
+$('attendanceForm').onsubmit=e=>{e.preventDefault();const v=jdForm(e.target);if(jd.attendance.some(a=>a.worker===v.worker&&a.date===v.date)){alert('Attendance already exists for this worker and date.');return}jd.attendance.push({...v,id:jdId(),ot:Number(v.ot||0)});e.target.reset();jdSave();alert('Attendance saved.')};
+$('attendanceMonth').onchange=jdRender;
+$('paymentForm').onsubmit=e=>{e.preventDefault();const v=jdForm(e.target);const b=Number(v.basic),earn=Number(v.earnings),ot=Number(v.overtime),ded=Number(v.deductions),adv=Number(v.advance);if(b+earn+ot<ded+adv){alert('Deductions and advance cannot exceed earnings.');return}if(jd.payments.some(p=>p.worker===v.worker&&p.month===v.month)){alert('A salary record already exists for this worker and month.');return}jd.payments.push({...v,id:jdId(),basic:b,earnings:earn,overtime:ot,deductions:ded,advance:adv});e.target.reset();jdSave();alert('Salary record saved.')};
+$('siteForm').onsubmit=e=>{e.preventDefault();jd.sites.push({...jdForm(e.target),id:jdId()});e.target.reset();jdSave();alert('Company/site saved.')};
+function exportModuleCSV(k){if(!jd[k].length){alert('No records to export yet.');return}const keys=Object.keys(jd[k][0]),csv=[keys.join(','),...jd[k].map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='Justextra247_'+k+'.csv';a.click();URL.revokeObjectURL(url)}
+function exportModuleBackup(){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(jd,null,2)],{type:'application/json'}));a.href=url;a.download='Justextra247_full_backup.json';a.click();URL.revokeObjectURL(url)}
+$('restoreBackup').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!['workers','attendance','payments','sites'].every(k=>Array.isArray(d[k])))throw Error();if(confirm('Replace current records with this backup?')){jd=d;jdSave();alert('Backup restored.')}}catch(err){alert('Please select a valid Justextra247 backup file.')}e.target.value=''};
+jdRender();
 
 </script>
 </body></html>
