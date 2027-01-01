@@ -289,6 +289,8 @@ loadCustomerReviews();
 const JDKEY='justextra247_workforce_v1';
 let jd=(()=>{try{return Object.assign({workers:[],attendance:[],payments:[],sites:[]},JSON.parse(localStorage.getItem(JDKEY)||'{}'))}catch(e){return {workers:[],attendance:[],payments:[],sites:[]}}})();
 function jdSave(){localStorage.setItem(JDKEY,JSON.stringify(jd));jdRender()}
+function jdCleanExpiredAttendance(){const now=new Date();const before=jd.attendance.length;jd.attendance=jd.attendance.filter(a=>{const m=/^(\\d{4})-(\\d{2})-\\d{2}$/.exec(a.date||'');if(!m)return true;const y=Number(m[1]),mo=Number(m[2]);const expires=new Date(y,mo,10,23,59,59,999);return now<=expires});if(jd.attendance.length!==before)localStorage.setItem(JDKEY,JSON.stringify(jd))}
+jdCleanExpiredAttendance();
 function jdEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function jdId(){return 'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function jdMoney(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
