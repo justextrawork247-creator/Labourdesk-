@@ -106,19 +106,19 @@
 <section id="business" class="view"><div class="actions"><button class="btn light" onclick="tab('menu')">← Back to menu</button></div><div class="card"><h2>🏢 Company & Site Management</h2><p class="muted">Keep a simple list of companies, projects and site supervisors.</p><form id="siteForm" class="module-form"><label>Company / contractor *<input name="company" required maxlength="100"></label><label>Project / site *<input name="site" required maxlength="100"></label><label>Location<input name="location" maxlength="120"></label><label>Supervisor<input name="supervisor" maxlength="80"></label><label>Contact<input name="contact" maxlength="20"></label><label>Notes<input name="notes" maxlength="160"></label><button class="btn green" type="submit">＋ Save company / site</button></form><div id="siteTable" class="module-table-wrap"></div><p class="module-hint">Company/site records are saved with your LabourDesk data in the browser or connected PC folder. They do not yet automatically populate the existing salary slip company settings.</p></div></section>
 
 <section id="individual" class="view"><div class="actions" style="margin:0 0 12px"><button class="btn light" onclick="tab('menu')">← Back to menu</button><button class="btn light" onclick="tab('company')">Company details</button></div>
-<div class="card"><h2>Individual salary slip</h2><p class="tip">Choose a format and colour. The preview updates instantly so you can see the design before downloading.</p>
+<div class="card"><h2 id="individualHeading">Individual salary slip</h2><div class="actions" style="margin:10px 0"><button class="btn light" type="button" id="individualSalaryMode">Individual salary slip</button><button class="btn light" type="button" id="individualLetterMode">Individual appointment letter</button></div><p class="tip" id="individualTip">Choose a format and colour. The preview updates instantly so you can see the design before downloading.</p>
 <div class="grid" style="margin:14px 0"><div class="field"><label>Salary slip format</label><select id="manualSlipTheme"><option value="classic">1. Classic — formal boxed layout</option><option value="modern">2. Modern — bold side-bar style</option><option value="compact">3. Compact — clean one-page layout</option><option value="corporate">4. Corporate — structured sections</option><option value="elegant">5. Elegant — minimal premium layout</option></select></div><div class="field"><label>Choose slip colour</label><select id="manualSlipColor"><option value="blue">1. Navy Blue</option><option value="green">2. Emerald Green</option><option value="purple">3. Royal Purple</option><option value="teal">4. Teal</option><option value="red">5. Burgundy Red</option><option value="orange">6. Warm Orange</option><option value="black">7. Charcoal Black</option></select></div></div>
 <div class="split"><div>
 <div class="grid">
 <div class="field"><label>Employee name *</label><input id="mName" placeholder="Full name"></div><div class="field"><label>Worker code</label><input id="mCode" placeholder="LAB001"></div>
 <div class="field"><label>UAN number</label><input id="mUan" maxlength="12" placeholder="12-digit UAN"></div><div class="field"><label>Mobile</label><input id="mMobile" placeholder="Mobile number"></div>
 <div class="field"><label>Designation</label><input id="mDesignation" placeholder="Helper / Operator"></div><div class="field"><label>Joining date</label><input id="mJoining" type="date"></div>
-<div class="field"><label>Salary month</label><input id="mMonth" type="month"></div>
+<div class="field" id="individualMonthField"><label>Salary month</label><input id="mMonth" type="month"></div>
 </div>
 <h3 style="margin-top:18px">Additional employee details</h3><p class="tip">Add your own heading and value, for example UAN — 111111111111, ESIC No., Bank A/C, PF No. etc.</p><div id="manualDetails"></div><button class="btn light" id="addEmployeeDetail" type="button">+ Add employee detail</button>
-<h3 style="margin-top:18px">Income components</h3><div id="manualIncome"></div><button class="btn light" id="addIncome" type="button">+ Add income column</button>
+<div id="individualSalaryComponents"><h3 style="margin-top:18px">Income components</h3><div id="manualIncome"></div><button class="btn light" id="addIncome" type="button">+ Add income column</button>
 <h3 style="margin-top:18px">Deduction components</h3><div id="manualDeduct"></div><button class="btn light" id="addDeduct" type="button">+ Add deduction column</button>
-<div class="actions"><button class="btn green" id="manualGenerate">Generate & download PDF</button><button class="btn light" id="manualClear">Clear form</button></div><div id="manualStatus" class="status"></div>
+</div><div class="actions"><button class="btn green" id="manualGenerate">Generate & download PDF</button><button class="btn light" id="manualClear">Clear form</button></div><div id="manualStatus" class="status"></div>
 </div><div class="preview" id="manualPreview"><h2>Salary Slip Preview</h2><p class="tip">Your live preview will appear here.</p></div></div></div>
 </section>
 <section id="generate" class="view"><div class="actions" style="margin:0 0 12px"><button class="btn light" onclick="tab('menu')">← Back to menu</button><button class="btn light" onclick="tab('company')">Company details</button></div>
@@ -227,6 +227,7 @@ function renderManualRows(){
  $('manualDetails').innerHTML=manualDetails.map((x,i)=>'<div class="component-row"><input aria-label="Detail heading" placeholder="Heading (e.g. UAN)" value="'+esc(x.name)+'" data-detail="'+i+'" data-part="name"><input aria-label="Detail value" placeholder="Value (e.g. 111111111111)" value="'+esc(x.value)+'" data-detail="'+i+'" data-part="value"><button class="remove-row" type="button" data-detail-remove="'+i+'">×</button></div>').join('');
  updateManualPreview();
 }
+let manualDocMode='salary';
 function manualJob(){
  const co=company();const name=$('mName').value.trim();if(!name){alert('Please enter employee name.');return null}
  if(!co.name){alert('Please enter company name in Company details.');tab('company');return null}
@@ -234,23 +235,43 @@ function manualJob(){
  const ded=manualDeduct.filter(x=>x.name.trim()).map(x=>({name:x.name.trim(),amount:Number(x.amount)||0}));
  const gross=inc.reduce((s,x)=>s+x.amount,0),totalDeduction=ded.reduce((s,x)=>s+x.amount,0);
  const w={name,code:$('mCode').value,uan:$('mUan').value,mobile:$('mMobile').value,designation:$('mDesignation').value,joining:$('mJoining').value,income:inc,deductions:ded,gross,totalDeduction,customFields:manualDetails.filter(x=>x.name.trim()||x.value.trim()).map(x=>({name:x.name.trim(),value:x.value.trim()}))};
- return {type:'salary',workers:[w],company:co,month:$('mMonth').value,createdAt:Date.now(),count:1,source:'Manual entry'};
+ return {type:manualDocMode,workers:[w],company:{...co,theme:$('manualSlipTheme').value,color:$('manualSlipColor').value},month:$('mMonth').value,location:$('companyLocation').value,createdAt:Date.now(),count:1,source:'Manual entry'};
 }
+function setIndividualMode(mode){
+ manualDocMode=mode;
+ const letter=mode==='letter';
+ $('individualHeading').textContent=letter?'Individual appointment letter':'Individual salary slip';
+ $('individualTip').textContent=letter?'Enter employee details and choose one of five formats and seven colours. The appointment letter preview updates live.':'Choose a format and colour. The salary slip preview updates instantly.';
+ $('individualSalaryComponents').classList.toggle('hidden',letter);
+ $('individualMonthField').classList.toggle('hidden',letter);
+ $('manualGenerate').textContent=letter?'Generate appointment letter PDF':'Generate salary slip PDF';
+ $('individualSalaryMode').classList.toggle('btn-green',!letter);
+ $('individualLetterMode').classList.toggle('btn-green',letter);
+ updateManualPreview();
+}
+$('individualSalaryMode').onclick=()=>setIndividualMode('salary');
+$('individualLetterMode').onclick=()=>setIndividualMode('letter');
 function updateManualPreview(){
- const name=$('mName').value||'Employee name';const inc=manualIncome.filter(x=>x.name.trim()),ded=manualDeduct.filter(x=>x.name.trim());
- const total=inc.reduce((s,x)=>s+(Number(x.amount)||0),0),cuts=ded.reduce((s,x)=>s+(Number(x.amount)||0),0);
- const theme=SLIP_COLORS[$('manualSlipColor')?$('manualSlipColor').value:($('slipColor')?$('slipColor').value:'blue')]||SLIP_COLORS.blue;const layout=$('manualSlipTheme')?$('manualSlipTheme').value:($('slipTheme')?$('slipTheme').value:'classic');const logo=companyLogoData?'<img class="slip-logo" src="'+companyLogoData+'" alt="Company logo">':'';
- let html='<div class="slip-sheet slip-preview-'+layout+'" style="--slip-accent:'+theme.accent+';--slip-soft:'+theme.soft+';--slip-line:'+theme.line+'"><div class="slip-top">'+logo+'<div><div class="slip-company">'+esc(company().name||'Company / Contractor')+'</div><small>'+esc($('companyAddress').value||'Company address')+'</small></div></div><div class="slip-label">SALARY SLIP · '+esc($('mMonth').value||'Salary month')+'</div><p><b>Employee:</b> '+esc(name)+'<br><b>UAN:</b> '+esc($('mUan').value||'—')+'<br><b>Code:</b> '+esc($('mCode').value||'—')+'<br><b>Designation:</b> '+esc($('mDesignation').value||'—')+manualDetails.filter(x=>x.name.trim()||x.value.trim()).map(x=>'<br><b>'+esc(x.name||'Detail')+':</b> '+esc(x.value||'—')).join('')+'</p><div class="slip-label">EARNINGS</div><table>';
- inc.forEach(x=>html+='<tr><td>'+esc(x.name)+'</td><td style="text-align:right">'+money(x.amount)+'</td></tr>');
- html+='<tr class="total"><td>Total income</td><td style="text-align:right">'+money(total)+'</td></tr></table><div class="slip-label">DEDUCTIONS</div><table>';
- ded.forEach(x=>html+='<tr><td>'+esc(x.name)+'</td><td style="text-align:right">'+money(x.amount)+'</td></tr>');
- html+='<tr class="total"><td>Total deductions</td><td style="text-align:right">'+money(cuts)+'</td></tr></table><div class="net">NET PAYABLE: '+money(Math.max(0,total-cuts))+'</div></div>';
- $('manualPreview').innerHTML=html;
+ const name=$('mName').value||'Employee name';
+ const theme=SLIP_COLORS[$('manualSlipColor').value]||SLIP_COLORS.blue,layout=$('manualSlipTheme').value,logo=companyLogoData?'<img class="slip-logo" src="'+companyLogoData+'" alt="Company logo">':'';
+ let html='<div class="slip-sheet slip-preview-'+layout+'" style="--slip-accent:'+theme.accent+';--slip-soft:'+theme.soft+';--slip-line:'+theme.line+'"><div class="slip-top">'+logo+'<div><div class="slip-company">'+esc(company().name||'Company / Contractor')+'</div><small>'+esc($('companyAddress').value||'Company address')+'</small></div></div>';
+ if(manualDocMode==='letter'){
+  const extras=manualDetails.filter(x=>x.name.trim()||x.value.trim()).map(x=>'<p><b>'+esc(x.name||'Detail')+':</b> '+esc(x.value||'—')+'</p>').join('');
+  html+='<div class="slip-label">APPOINTMENT LETTER</div><p style="text-align:right">Date: '+new Date().toLocaleDateString('en-GB')+'</p><p>To,<br><b>'+esc(name)+'</b><br>UAN: '+esc($('mUan').value||'Not provided')+extras+'</p><p><b>Subject: Appointment as '+esc($('mDesignation').value||'Worker')+'</b></p><p>Dear '+esc(name)+',</p><p>We are pleased to appoint you as <b>'+esc($('mDesignation').value||'Worker')+'</b> with <b>'+esc(company().name||'your company')+'</b>, effective from '+esc($('mJoining').value||'the agreed joining date')+'.</p><p>Your work location will be '+esc(company().location||'As assigned by the company')+'.</p><p>You are required to follow workplace rules, safety instructions, attendance requirements and reasonable directions of your supervisor. Please keep your personal and UAN details updated with the office.</p><p>We welcome you and wish you success in your assignment.</p><br><p>For <b>'+esc(company().name||'Company / Contractor')+'</b></p><br><p>'+esc(company().signatory||'Authorised Signatory')+'<br>Authorised Signatory</p>';
+ }else{
+  const inc=manualIncome.filter(x=>x.name.trim()),ded=manualDeduct.filter(x=>x.name.trim()),total=inc.reduce((s,x)=>s+(Number(x.amount)||0),0),cuts=ded.reduce((s,x)=>s+(Number(x.amount)||0),0);
+  html+='<div class="slip-label">SALARY SLIP · '+esc($('mMonth').value||'Salary month')+'</div><p><b>Employee:</b> '+esc(name)+'<br><b>UAN:</b> '+esc($('mUan').value||'—')+'<br><b>Code:</b> '+esc($('mCode').value||'—')+'<br><b>Designation:</b> '+esc($('mDesignation').value||'—')+manualDetails.filter(x=>x.name.trim()||x.value.trim()).map(x=>'<br><b>'+esc(x.name||'Detail')+':</b> '+esc(x.value||'—')).join('')+'</p><div class="slip-label">EARNINGS</div><table>';
+  inc.forEach(x=>html+='<tr><td>'+esc(x.name)+'</td><td style="text-align:right">'+money(x.amount)+'</td></tr>');
+  html+='<tr class="total"><td>Total income</td><td style="text-align:right">'+money(total)+'</td></tr></table><div class="slip-label">DEDUCTIONS</div><table>';
+  ded.forEach(x=>html+='<tr><td>'+esc(x.name)+'</td><td style="text-align:right">'+money(x.amount)+'</td></tr>');
+  html+='<tr class="total"><td>Total deductions</td><td style="text-align:right">'+money(cuts)+'</td></tr></table><div class="net">NET PAYABLE: '+money(Math.max(0,total-cuts))+'</div>';
+ }
+ $('manualPreview').innerHTML=html+'</div>';
 }
 document.addEventListener('input',e=>{
  if(e.target.dataset.component){const arr=e.target.dataset.component==='manualIncome'?manualIncome:manualDeduct;const i=Number(e.target.dataset.index);arr[i][e.target.dataset.part]=e.target.dataset.part==='amount'?Number(e.target.value):e.target.value;updateManualPreview()}
  if(e.target.dataset.detail!==undefined){const i=Number(e.target.dataset.detail);manualDetails[i][e.target.dataset.part]=e.target.value;updateManualPreview()}
- if(['mName','mCode','mUan','mMobile','mDesignation','mJoining','mMonth','companyName','companyAddress'].includes(e.target.id))updateManualPreview();
+ if(['mName','mCode','mUan','mMobile','mDesignation','mJoining','mMonth','companyName','companyAddress','companyLocation','signatory'].includes(e.target.id))updateManualPreview();
 });
 document.addEventListener('click',e=>{
  if(e.target.dataset.remove){const arr=e.target.dataset.remove==='manualIncome'?manualIncome:manualDeduct;arr.splice(Number(e.target.dataset.index),1);renderManualRows()}
@@ -259,7 +280,7 @@ document.addEventListener('click',e=>{
 $('addIncome').onclick=()=>{manualIncome.push({name:'New income',amount:0});renderManualRows()};
 $('addDeduct').onclick=()=>{manualDeduct.push({name:'New deduction',amount:0});renderManualRows()};
 $('addEmployeeDetail').onclick=()=>{manualDetails.push({name:'',value:''});renderManualRows();const inputs=$('manualDetails').querySelectorAll('input');if(inputs.length)inputs[inputs.length-2].focus()};
-$('manualGenerate').onclick=async()=>{const job=manualJob();if(!job)return;if(!job.month){alert('Please select salary month.');return}const w=job.workers[0];try{const pdf=makePdf(job.workers[0],job);pdf.save('Justextra247_Salary_Slip_'+(job.workers[0].name||'Worker').replace(/[^a-z0-9_-]/gi,'_')+'.pdf');$('manualStatus').textContent='Your individual salary slip PDF has been downloaded. No document copy was saved on this site.'}catch(e){$('manualStatus').textContent='Could not generate PDF: '+e.message}};
+$('manualGenerate').onclick=async()=>{const job=manualJob();if(!job)return;if(job.type==='salary'&&!job.month){alert('Please select salary month.');return}try{const pdf=makePdf(job.workers[0],job);const label=job.type==='letter'?'Appointment_Letter':'Salary_Slip';pdf.save('Justextra247_'+label+'_'+(job.workers[0].name||'Worker').replace(/[^a-z0-9_-]/gi,'_')+'.pdf');$('manualStatus').textContent='Your individual '+(job.type==='letter'?'appointment letter':'salary slip')+' PDF has been downloaded.'}catch(e){$('manualStatus').textContent='Could not generate PDF: '+e.message}};
 $('manualClear').onclick=()=>{['mName','mCode','mUan','mMobile','mDesignation','mJoining'].forEach(id=>$(id).value='');manualIncome=[{name:'Basic Salary',amount:0},{name:'Overtime',amount:0}];manualDeduct=[{name:'PF',amount:0},{name:'Advance',amount:0}];manualDetails=[];$('manualStatus').textContent='';renderManualRows()};
 renderManualRows();
 $('companyLogo').onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>2*1024*1024){alert('Please choose a logo under 2 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{companyLogoData=reader.result;$('companyLogoPreview').src=companyLogoData;$('companyLogoPreview').classList.remove('hidden');updateManualPreview()};reader.readAsDataURL(file)};
