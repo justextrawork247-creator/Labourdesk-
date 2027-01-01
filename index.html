@@ -115,6 +115,7 @@
 <div class="field"><label>Designation</label><input id="mDesignation" placeholder="Helper / Operator"></div><div class="field"><label>Joining date</label><input id="mJoining" type="date"></div>
 <div class="field"><label>Salary month</label><input id="mMonth" type="month"></div>
 </div>
+<h3 style="margin-top:18px">Additional employee details</h3><p class="tip">Add your own heading and value, for example UAN — 111111111111, ESIC No., Bank A/C, PF No. etc.</p><div id="manualDetails"></div><button class="btn light" id="addEmployeeDetail" type="button">+ Add employee detail</button>
 <h3 style="margin-top:18px">Income components</h3><div id="manualIncome"></div><button class="btn light" id="addIncome" type="button">+ Add income column</button>
 <h3 style="margin-top:18px">Deduction components</h3><div id="manualDeduct"></div><button class="btn light" id="addDeduct" type="button">+ Add deduction column</button>
 <div class="actions"><button class="btn green" id="manualGenerate">Generate & download PDF</button><button class="btn light" id="manualClear">Clear form</button></div><div id="manualStatus" class="status"></div>
@@ -205,9 +206,12 @@ window.deleteHistory=i=>{const h=readHistory();h.splice(i,1);writeHistory(h);ref
 $('salaryMonth').value=new Date().toISOString().slice(0,7);$('mMonth').value=new Date().toISOString().slice(0,7);refreshHistory();
 // Manual salary slip builder with live preview
 let manualIncome=[{name:'Basic Salary',amount:0},{name:'Overtime',amount:0}],manualDeduct=[{name:'PF',amount:0},{name:'Advance',amount:0}];
+let manualDetails=[];
 function renderManualRows(){
  const render=(arr,id)=>{$(id).innerHTML=arr.map((x,i)=>'<div class="component-row"><input aria-label="Component name" placeholder="Component name" value="'+esc(x.name)+'" data-component="'+id+'" data-index="'+i+'" data-part="name"><input aria-label="Amount" type="number" min="0" step=".01" placeholder="Amount" value="'+Number(x.amount||0)+'" data-component="'+id+'" data-index="'+i+'" data-part="amount"><button class="remove-row" type="button" data-remove="'+id+'" data-index="'+i+'">×</button></div>').join('')};
- render(manualIncome,'manualIncome');render(manualDeduct,'manualDeduct');updateManualPreview();
+ render(manualIncome,'manualIncome');render(manualDeduct,'manualDeduct');
+ $('manualDetails').innerHTML=manualDetails.map((x,i)=>'<div class="component-row"><input aria-label="Detail heading" placeholder="Heading (e.g. UAN)" value="'+esc(x.name)+'" data-detail="'+i+'" data-part="name"><input aria-label="Detail value" placeholder="Value (e.g. 111111111111)" value="'+esc(x.value)+'" data-detail="'+i+'" data-part="value"><button class="remove-row" type="button" data-detail-remove="'+i+'">×</button></div>').join('');
+ updateManualPreview();
 }
 function manualJob(){
  const co=company();const name=$('mName').value.trim();if(!name){alert('Please enter employee name.');return null}
@@ -215,14 +219,14 @@ function manualJob(){
  const inc=manualIncome.filter(x=>x.name.trim()).map(x=>({name:x.name.trim(),amount:Number(x.amount)||0}));
  const ded=manualDeduct.filter(x=>x.name.trim()).map(x=>({name:x.name.trim(),amount:Number(x.amount)||0}));
  const gross=inc.reduce((s,x)=>s+x.amount,0),totalDeduction=ded.reduce((s,x)=>s+x.amount,0);
- const w={name,code:$('mCode').value,uan:$('mUan').value,mobile:$('mMobile').value,designation:$('mDesignation').value,joining:$('mJoining').value,income:inc,deductions:ded,gross,totalDeduction,customFields:[]};
+ const w={name,code:$('mCode').value,uan:$('mUan').value,mobile:$('mMobile').value,designation:$('mDesignation').value,joining:$('mJoining').value,income:inc,deductions:ded,gross,totalDeduction,customFields:manualDetails.filter(x=>x.name.trim()||x.value.trim()).map(x=>({name:x.name.trim(),value:x.value.trim()}))};
  return {type:'salary',workers:[w],company:co,month:$('mMonth').value,createdAt:Date.now(),expiresAt:Date.now()+HOURS*60*60*1000,count:1,source:'Manual entry'};
 }
 function updateManualPreview(){
  const name=$('mName').value||'Employee name';const inc=manualIncome.filter(x=>x.name.trim()),ded=manualDeduct.filter(x=>x.name.trim());
  const total=inc.reduce((s,x)=>s+(Number(x.amount)||0),0),cuts=ded.reduce((s,x)=>s+(Number(x.amount)||0),0);
  const theme=SLIP_COLORS[$('manualSlipColor')?$('manualSlipColor').value:($('slipColor')?$('slipColor').value:'blue')]||SLIP_COLORS.blue;const layout=$('manualSlipTheme')?$('manualSlipTheme').value:($('slipTheme')?$('slipTheme').value:'classic');const logo=companyLogoData?'<img class="slip-logo" src="'+companyLogoData+'" alt="Company logo">':'';
- let html='<div class="slip-sheet slip-preview-'+layout+'" style="--slip-accent:'+theme.accent+';--slip-soft:'+theme.soft+';--slip-line:'+theme.line+'"><div class="slip-top">'+logo+'<div><div class="slip-company">'+esc(company().name||'Company / Contractor')+'</div><small>'+esc($('companyAddress').value||'Company address')+'</small></div></div><div class="slip-label">SALARY SLIP · '+esc($('mMonth').value||'Salary month')+'</div><p><b>Employee:</b> '+esc(name)+'<br><b>UAN:</b> '+esc($('mUan').value||'—')+'<br><b>Code:</b> '+esc($('mCode').value||'—')+'<br><b>Designation:</b> '+esc($('mDesignation').value||'—')+'</p><div class="slip-label">EARNINGS</div><table>';
+ let html='<div class="slip-sheet slip-preview-'+layout+'" style="--slip-accent:'+theme.accent+';--slip-soft:'+theme.soft+';--slip-line:'+theme.line+'"><div class="slip-top">'+logo+'<div><div class="slip-company">'+esc(company().name||'Company / Contractor')+'</div><small>'+esc($('companyAddress').value||'Company address')+'</small></div></div><div class="slip-label">SALARY SLIP · '+esc($('mMonth').value||'Salary month')+'</div><p><b>Employee:</b> '+esc(name)+'<br><b>UAN:</b> '+esc($('mUan').value||'—')+'<br><b>Code:</b> '+esc($('mCode').value||'—')+'<br><b>Designation:</b> '+esc($('mDesignation').value||'—')+manualDetails.filter(x=>x.name.trim()||x.value.trim()).map(x=>'<br><b>'+esc(x.name||'Detail')+':</b> '+esc(x.value||'—')).join('')+'</p><div class="slip-label">EARNINGS</div><table>';
  inc.forEach(x=>html+='<tr><td>'+esc(x.name)+'</td><td style="text-align:right">'+money(x.amount)+'</td></tr>');
  html+='<tr class="total"><td>Total income</td><td style="text-align:right">'+money(total)+'</td></tr></table><div class="slip-label">DEDUCTIONS</div><table>';
  ded.forEach(x=>html+='<tr><td>'+esc(x.name)+'</td><td style="text-align:right">'+money(x.amount)+'</td></tr>');
@@ -231,15 +235,18 @@ function updateManualPreview(){
 }
 document.addEventListener('input',e=>{
  if(e.target.dataset.component){const arr=e.target.dataset.component==='manualIncome'?manualIncome:manualDeduct;const i=Number(e.target.dataset.index);arr[i][e.target.dataset.part]=e.target.dataset.part==='amount'?Number(e.target.value):e.target.value;updateManualPreview()}
+ if(e.target.dataset.detail!==undefined){const i=Number(e.target.dataset.detail);manualDetails[i][e.target.dataset.part]=e.target.value;updateManualPreview()}
  if(['mName','mCode','mUan','mMobile','mDesignation','mJoining','mMonth','companyName','companyAddress'].includes(e.target.id))updateManualPreview();
 });
 document.addEventListener('click',e=>{
  if(e.target.dataset.remove){const arr=e.target.dataset.remove==='manualIncome'?manualIncome:manualDeduct;arr.splice(Number(e.target.dataset.index),1);renderManualRows()}
+ if(e.target.dataset.detailRemove!==undefined){manualDetails.splice(Number(e.target.dataset.detailRemove),1);renderManualRows()}
 });
 $('addIncome').onclick=()=>{manualIncome.push({name:'New income',amount:0});renderManualRows()};
 $('addDeduct').onclick=()=>{manualDeduct.push({name:'New deduction',amount:0});renderManualRows()};
+$('addEmployeeDetail').onclick=()=>{manualDetails.push({name:'',value:''});renderManualRows();const inputs=$('manualDetails').querySelectorAll('input');if(inputs.length)inputs[inputs.length-2].focus()};
 $('manualGenerate').onclick=async()=>{const job=manualJob();if(!job)return;if(!job.month){alert('Please select salary month.');return}const w=job.workers[0];try{addHistory(job);const pdf=makePdf(job.workers[0],job);pdf.save('Justextra247_Salary_Slip_'+(job.workers[0].name||'Worker').replace(/[^a-z0-9_-]/gi,'_')+'.pdf');$('manualStatus').textContent='Your individual salary slip PDF has been downloaded. It is also available in 24-hour history.'}catch(e){$('manualStatus').textContent='Could not generate PDF: '+e.message}};
-$('manualClear').onclick=()=>{['mName','mCode','mUan','mMobile','mDesignation','mJoining'].forEach(id=>$(id).value='');manualIncome=[{name:'Basic Salary',amount:0},{name:'Overtime',amount:0}];manualDeduct=[{name:'PF',amount:0},{name:'Advance',amount:0}];$('manualStatus').textContent='';renderManualRows()};
+$('manualClear').onclick=()=>{['mName','mCode','mUan','mMobile','mDesignation','mJoining'].forEach(id=>$(id).value='');manualIncome=[{name:'Basic Salary',amount:0},{name:'Overtime',amount:0}];manualDeduct=[{name:'PF',amount:0},{name:'Advance',amount:0}];manualDetails=[];$('manualStatus').textContent='';renderManualRows()};
 renderManualRows();
 $('companyLogo').onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>2*1024*1024){alert('Please choose a logo under 2 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{companyLogoData=reader.result;$('companyLogoPreview').src=companyLogoData;$('companyLogoPreview').classList.remove('hidden');updateManualPreview()};reader.readAsDataURL(file)};
 $('slipTheme').onchange=()=>{if($('manualSlipTheme'))$('manualSlipTheme').value=$('slipTheme').value;updateManualPreview()};
